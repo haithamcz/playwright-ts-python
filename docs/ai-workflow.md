@@ -4,6 +4,18 @@ This framework was built with an AI coding assistant (Claude Code) working in th
 with me reviewing every change. This page explains how that works, where the AI helps, where
 it goes wrong, and the checklist an AI-written test must pass before it is merged.
 
+## Who did what
+
+| Me                                                                                                | The AI assistant                                             |
+| ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| Set the goal, scope and milestones, and what the framework must show                              | Explored the app and proposed designs, with the trade-offs   |
+| Chose the stack, the demo app and the constraints (built-ins first, no employer code, no secrets) | Drafted page objects, fixtures, tests, CI and docs           |
+| Decided between options when there was a real trade-off                                           | Ran the gates and tests, and reported failures with evidence |
+| Reviewed every change and committed it myself                                                     | Fixed what review, tooling or test runs found                |
+
+The AI works fast but never has the final say: nothing goes in until it passes the CI gates
+and my review.
+
 The short version: **AI writes the first draft fast; tooling and review decide whether it is
 true.** Nothing is trusted because it looks plausible. It is trusted because it ran, it can
 fail, and it follows the same rules as human code.
