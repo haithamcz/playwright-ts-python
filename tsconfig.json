@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM"],
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"],
+    "paths": {
+      "@config": ["./config/env.ts"],
+      "@fixtures": ["./src/fixtures/index.ts"],
+      "@src/*": ["./src/*"]
+    }
+  },
+  "include": ["config", "src", "tests", "scripts", "playwright.config.ts", "eslint.config.mjs"]
+}

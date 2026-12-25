@@ -1,0 +1,52 @@
+name: Nightly flake hunt
+
+# Runs every test several times against a fresh app. A test that fails only sometimes shows
+# up here as "flaky" before it starts randomly blocking pull requests. See docs/flaky-policy.md.
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      repeat:
+        description: Times to run each test
+        default: '5'
+
+permissions:
+  contents: read
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      options: --ipc=host
+    services:
+      juice-shop:
+        image: bkimminich/juice-shop:v20.5.0
+        env:
+          NODE_ENV: quiet
+    env:
+      TEST_ENV: ci
+      HOME: /root
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/wait-for-app.ts http://juice-shop:3000 180
+      # Retries stay on (from TEST_ENV=ci), so an intermittent failure is reported as "flaky".
+      - name: Run every test repeatedly
+        run: npx playwright test --repeat-each=${{ inputs.repeat || '5' }}
+        continue-on-error: true
+      - name: Fail if anything was flaky (zero budget)
+        if: ${{ !cancelled() }}
+        run: node scripts/metrics.ts reports/results.json --max-flaky-rate=0
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: flake-hunt-report
+          path: reports/html
+          retention-days: 14

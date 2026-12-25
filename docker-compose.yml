@@ -1,0 +1,44 @@
+# `docker compose up` starts Juice Shop, waits until it is healthy, runs the whole suite,
+# and writes reports to ./reports. Nothing else needs to be installed on the host.
+#
+#   npm run test:docker           # same, but exits with the test result code
+#   npm run app:up                # only the app, for running tests from the host
+services:
+  juice-shop:
+    # Pinned so visual baselines and API shapes stay reproducible. Bump deliberately.
+    image: bkimminich/juice-shop:v20.5.0
+    environment:
+      # Built-in preset: no welcome banner, no solved-challenge toasts, no hints/instructor.
+      NODE_ENV: quiet
+    ports:
+      - '3000:3000'
+    healthcheck:
+      # Distroless image has no shell/curl, so probe with the bundled node binary.
+      test:
+        - CMD
+        - /nodejs/bin/node
+        - -e
+        - "fetch('http://localhost:3000/rest/admin/application-version').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+
+  tests:
+    build:
+      context: .
+      dockerfile: docker/tests.Dockerfile
+    # Rebuild on every `up`, so the image never runs stale code or stale screenshot baselines.
+    pull_policy: build
+    depends_on:
+      juice-shop:
+        condition: service_healthy
+    environment:
+      TEST_ENV: docker
+    # Write reports as the host user, not root. Override on hosts where your uid is not 1000.
+    user: '${HOST_UID:-1000}:${HOST_GID:-1000}'
+    # Chromium needs more shared memory than Docker's 64 MB default.
+    ipc: host
+    init: true
+    volumes:
+      - ./reports:/app/reports

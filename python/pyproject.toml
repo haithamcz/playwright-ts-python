@@ -1,0 +1,23 @@
+[project]
+name = "juice-shop-pytest-comparison"
+version = "0.1.0"
+description = "A small pytest-playwright suite mirroring the TypeScript framework, for comparison."
+requires-python = ">=3.12"
+dependencies = [
+  "playwright==1.66.1",
+  "pytest>=8",
+  "pytest-playwright>=0.10",
+  "pytest-xdist>=3",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "ui: browser tests",
+  "api: REST API tests",
+]
+# Parallel workers (pytest-xdist) and Playwright artifacts on failure.
+addopts = "-n auto --browser chromium --tracing retain-on-failure --screenshot only-on-failure --output ../reports/python"

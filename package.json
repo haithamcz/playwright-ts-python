@@ -1,0 +1,47 @@
+{
+  "name": "playwright-ts-python",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "playwright test",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "report": "playwright show-report reports/html",
+    "app:up": "docker compose up -d --wait juice-shop",
+    "app:down": "docker compose down",
+    "test:ui": "playwright test --grep @ui",
+    "test:api": "playwright test --grep @api",
+    "test:a11y": "playwright test --grep @a11y",
+    "test:docker": "docker compose up --build --abort-on-container-exit --exit-code-from tests",
+    "test:visual:update": "docker compose run --rm --build -v ./tests:/app/tests tests npx playwright test --grep @visual --update-snapshots",
+    "test:quarantine": "QUARANTINE=only playwright test --pass-with-no-tests",
+    "report:allure": "allure generate reports/allure-results -o reports/allure-report && allure open reports/allure-report",
+    "metrics": "node scripts/metrics.ts reports/results.json"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "allure": "^3.34.1",
+    "allure-playwright": "^3.16.0",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-playwright": "^2.12.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.76.0",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}
