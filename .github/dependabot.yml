@@ -2,12 +2,35 @@ version: 2
 updates:
   - package-ecosystem: npm
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
     groups:
       playwright:
-        patterns: ['@playwright/*', 'playwright']
+        patterns: ['@playwright/*', 'playwright', 'allure*', '@axe-core/*', 'axe-core']
       lint:
         patterns: ['eslint*', '@eslint/*', 'typescript-eslint', 'prettier']
+    ignore:
+      # typescript-eslint supports TypeScript < 6.1 only. Remove once it supports TS 7.
+      - dependency-name: typescript
+        versions: ['>=6.1']
+      # Types must match the Node runtime (24 LTS, see .nvmrc), so no major bumps.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule:
+      interval: monthly
+    groups:
+      # One PR for all workflow action updates instead of one per action.
+      actions:
+        patterns: ['*']
+
+  - package-ecosystem: uv
+    directory: /python
+    schedule:
+      interval: monthly
+    groups:
+      python:
+        patterns: ['*']
