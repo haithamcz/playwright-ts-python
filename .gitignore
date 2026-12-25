@@ -8,6 +8,6 @@ __pycache__/
 *.local.env
 .DS_Store
 
-# AI assistant files (kept local, not published)
+# AI assistant files (kept local, not published).
 CLAUDE.md
 .claude/
