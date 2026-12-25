@@ -6,11 +6,15 @@ updates:
       interval: monthly
     open-pull-requests-limit: 5
     groups:
-      playwright:
-        patterns: ['@playwright/*', 'playwright', 'allure*', '@axe-core/*', 'axe-core']
+      reporting:
+        patterns: ['allure*', '@axe-core/*', 'axe-core']
       lint:
         patterns: ['eslint*', '@eslint/*', 'typescript-eslint', 'prettier']
     ignore:
+      # Playwright must move together with the CI/Docker image tag and the screenshot
+      # baselines, so it is upgraded by hand: docs/upgrading-playwright.md
+      - dependency-name: '@playwright/test'
+      - dependency-name: 'playwright*'
       # typescript-eslint supports TypeScript < 6.1 only. Remove once it supports TS 7.
       - dependency-name: typescript
         versions: ['>=6.1']

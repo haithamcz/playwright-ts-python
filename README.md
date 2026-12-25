@@ -6,6 +6,10 @@ A production-style test framework for [OWASP Juice Shop](https://owasp.org/www-p
 built to show how I structure UI, API, visual and accessibility testing so it stays fast,
 readable and trustworthy as it grows.
 
+**📊 Live test reports:** [Allure](https://haithamcz.github.io/playwright-ts-python/allure/) ·
+[Playwright HTML report](https://haithamcz.github.io/playwright-ts-python/playwright/), published
+by CI on every push to `main`.
+
 **30 Playwright tests** (11 UI, 10 API, 5 accessibility, 4 visual), sharded in CI, with Allure
 reporting, quality metrics, a flaky-test policy that the tooling enforces, and a small
 **pytest comparison suite** (9 tests).
@@ -23,12 +27,16 @@ docker compose up --abort-on-container-exit
 This starts Juice Shop, waits until it is healthy, runs every test and writes the reports to
 `./reports` (open `reports/html/index.html`).
 
+Port 3000 already in use? Pick another host port: `APP_PORT=3001 docker compose up --abort-on-container-exit`.
+(The tests reach the app inside the Docker network, so they are not affected.)
+
 ### Or run from your machine (Node 24)
 
 ```bash
 npm ci
 npx playwright install --with-deps chromium
 npm run app:up            # Juice Shop in Docker on http://localhost:3000
+# other port: APP_PORT=3001 npm run app:up, then BASE_URL=http://localhost:3001 npm test
 npm test                  # everything except visual (visual baselines are Docker-only)
 npm run report            # Playwright HTML report
 npm run report:allure     # Allure report
