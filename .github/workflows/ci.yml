@@ -205,7 +205,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
 
   # The single check to mark as "required" in branch protection: green only if every gate is.
   ci-passed:
