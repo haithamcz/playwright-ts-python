@@ -30,7 +30,7 @@
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",
     "allure": "^3.34.1",
-    "allure-playwright": "^3.16.0",
+    "allure-playwright": "^3.17.0",
     "axe-core": "^4.14.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
